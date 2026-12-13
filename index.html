@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Exam study planner with calendar, ticks, notes, timer and reminders." />
+  <title>Exam Planner, Dec 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#today">Skip to today</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">Exam Planner</a>
+      <div class="overall" aria-live="polite">
+        <span id="overall-text">0 of 0 sessions done</span>
+        <div class="meter" role="progressbar" aria-label="Overall progress"><span id="overall-bar"></span></div>
+      </div>
+      <nav class="toolbar" aria-label="Tools">
+        <button type="button" class="btn-ghost" id="reminder-btn">Reminders</button>
+        <button type="button" class="btn-ghost" id="export-btn">Export</button>
+        <button type="button" class="btn-ghost" id="import-btn">Import</button>
+        <button type="button" class="btn-ghost" id="print-btn">Print</button>
+        <input type="file" id="import-file" accept="application/json" hidden />
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+
+    <section class="hero">
+      <h1>Learn in two days. Revise on the third.</h1>
+      <p class="lede">Tick each session when it is done. Notes and progress are saved in this browser.</p>
+    </section>
+
+    <section class="top-grid" aria-label="Countdown, today and focus timer">
+      <article class="card countdown">
+        <p class="card-label">Next exam</p>
+        <p class="count-number" id="count-number">0</p>
+        <p class="count-label" id="count-label"></p>
+      </article>
+
+      <article class="card" id="today">
+        <p class="card-label">Today</p>
+        <h2 class="card-title" id="today-date"></h2>
+        <ul class="session-items" id="today-list"></ul>
+        <p class="empty" id="today-empty" hidden></p>
+      </article>
+
+      <article class="card timer">
+        <p class="card-label">Focus timer</p>
+        <p class="pomo-mode" id="pomo-mode">Focus</p>
+        <p class="pomo-time" id="pomo-time">25:00</p>
+        <div class="timer-controls">
+          <button type="button" class="btn-primary" id="pomo-toggle">Start</button>
+          <button type="button" class="btn-ghost" id="pomo-reset">Reset</button>
+        </div>
+        <p class="hint">25 minutes focus, 5 minutes break.</p>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">Calendar</h2>
+      <p class="section-intro">Exam days are outlined. Click a day to jump to its sessions below.</p>
+      <div class="calendar-scroll">
+        <div class="weekdays" aria-hidden="true">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div class="calendar" id="calendar"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sessions-title">
+      <h2 id="sessions-title">All sessions</h2>
+      <p class="section-intro">Tick each session when done. Write notes for anything you want to remember.</p>
+      <div id="session-list"></div>
+    </section>
+
+    <section class="section" aria-labelledby="subjects-title">
+      <h2 id="subjects-title">Modules and videos</h2>
+      <p class="section-intro">Tick a module when you can solve its problems without notes.</p>
+      <div class="subject-grid" id="subject-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Data is saved in this browser only. Use Export to move it to another device.</p>
+      <button type="button" class="btn-ghost danger" id="reset-btn">Reset all progress</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="schedule.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
